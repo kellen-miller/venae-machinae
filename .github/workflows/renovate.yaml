@@ -9,4 +9,4 @@ concurrency:
 jobs:
   renovate-config-validation:
     name: renovate.json
-    uses: kellen-miller/ci/.github/workflows/renovate-config-validator.yaml@03d4d45299226a09f2d9be3993c12b253a07802f # v2.1.4
+    uses: kellen-miller/ci/.github/workflows/renovate-config-validator.yaml@a40f87763d08aef4975dfe4297fe0bd17053a069 # v2.1.5
