@@ -61,15 +61,19 @@
         type="button"
         disabled={!canAuthor}
         onclick={() => onvalidate({ kind: 'review-profile', profileId: profile.id })}
-        title={profile.description}>Run {profile.label}</button
+        title={profile.description}
       >
+        Run {profile.label}
+      </button>
     {/each}
     <button
       type="button"
       class="validate-project"
       disabled={!canAuthor}
-      onclick={() => onvalidate({ kind: 'all' })}>Validate Project</button
+      onclick={() => onvalidate({ kind: 'all' })}
     >
+      Validate Project
+    </button>
   </div>
 
   {#if coverage}

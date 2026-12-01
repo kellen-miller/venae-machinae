@@ -118,42 +118,43 @@
   <details open>
     <summary>Project-local Part Definitions</summary>
     <div class="authoring-grid">
-      <label
-        ><span>Part label</span><input bind:value={definitionLabel} disabled={!canAuthor} /></label
-      >
-      <label
-        ><span>Provenance</span><input
-          bind:value={definitionProvenance}
-          disabled={!canAuthor}
-        /></label
-      >
+      <label>
+        <span>Part label</span><input bind:value={definitionLabel} disabled={!canAuthor} />
+      </label>
+      <label>
+        <span>Provenance</span><input bind:value={definitionProvenance} disabled={!canAuthor} />
+      </label>
       <button
         type="button"
         disabled={!canAuthor || !definitionLabel.trim()}
-        onclick={addPartDefinition}>Add Part Definition</button
+        onclick={addPartDefinition}
       >
+        Add Part Definition
+      </button>
     </div>
     {#if templateStatus}<p class="template-status" role="status">{templateStatus}</p>{/if}
     <ul class="part-register">
       {#each snapshot.partDefinitions as definition (definition.id)}
         <li>
           <span class="definition-identity">
-            <strong>{definition.label}</strong><small
-              >r{definition.revision} · {definition.provenance}</small
-            >
+            <strong>{definition.label}</strong><small>
+              r{definition.revision} · {definition.provenance}
+            </small>
           </span>
           <button
             class="template-action"
             type="button"
             disabled={!canAuthor || promotingDefinitionId !== null}
             onclick={() => promotePartDefinition(definition)}
-            >Promote {definition.label} revision {definition.revision} as Template</button
           >
+            Promote {definition.label} revision {definition.revision} as Template
+          </button>
         </li>
       {:else}
         <li>
-          <strong>No Part Definitions</strong><span>Project-owned primitives remain available.</span
-          >
+          <strong>No Part Definitions</strong><span>
+            Project-owned primitives remain available.
+          </span>
         </li>
       {/each}
     </ul>
@@ -166,30 +167,26 @@
         <span>Connector</span>
         <select bind:value={connectorComponentId} disabled={!canAuthor}>
           <option value="">Choose Connector</option>
-          {#each connectorComponents as connector (connector.id)}<option value={connector.id}
-              >{connector.label}</option
-            >{/each}
+          {#each connectorComponents as connector (connector.id)}<option value={connector.id}>
+              {connector.label}
+            </option>{/each}
         </select>
       </label>
-      <label
-        ><span>Cavity name prefix</span><input
-          bind:value={cavityPrefix}
-          disabled={!canAuthor}
-        /></label
-      >
-      <label
-        ><span>Pin mapping prefix</span><input
-          bind:value={pinMappingPrefix}
-          disabled={!canAuthor}
-        /></label
-      >
+      <label>
+        <span>Cavity name prefix</span><input bind:value={cavityPrefix} disabled={!canAuthor} />
+      </label>
+      <label>
+        <span>Pin mapping prefix</span><input bind:value={pinMappingPrefix} disabled={!canAuthor} />
+      </label>
       <label>
         <span>Terminal Part Definition</span>
         <select bind:value={terminalPartDefinitionId} disabled={!canAuthor}>
           <option value="">Not selected</option>
           {#each snapshot.partDefinitions as definition (definition.id)}<option
-              value={definition.id}>{definition.label}</option
-            >{/each}
+              value={definition.id}
+            >
+              {definition.label}
+            </option>{/each}
         </select>
       </label>
       <label>
@@ -197,8 +194,10 @@
         <select bind:value={sealPartDefinitionId} disabled={!canAuthor}>
           <option value="">Not selected</option>
           {#each snapshot.partDefinitions as definition (definition.id)}<option
-              value={definition.id}>{definition.label}</option
-            >{/each}
+              value={definition.id}
+            >
+              {definition.label}
+            </option>{/each}
         </select>
       </label>
       <label>
@@ -214,8 +213,10 @@
         <select bind:value={plugPartDefinitionId} disabled={!canAuthor}>
           <option value="">Not selected</option>
           {#each snapshot.partDefinitions as definition (definition.id)}<option
-              value={definition.id}>{definition.label}</option
-            >{/each}
+              value={definition.id}
+            >
+              {definition.label}
+            </option>{/each}
         </select>
       </label>
       <p class="boundary-copy">
@@ -227,18 +228,19 @@
         disabled={!canAuthor ||
           !connectorComponentId ||
           (unusedRequirement === 'cavity-plug-required' && !plugPartDefinitionId)}
-        onclick={configureConnector}>Save all Connector cavities</button
+        onclick={configureConnector}
       >
+        Save all Connector cavities
+      </button>
     </div>
   </details>
 
   <table>
-    <thead
-      ><tr
-        ><th>Port / cavity</th><th>Domain</th><th>Wire / Mate</th><th>Terminal / seal / unused</th
-        ></tr
-      ></thead
-    >
+    <thead>
+      <tr>
+        <th>Port / cavity</th><th>Domain</th><th>Wire / Mate</th><th>Terminal / seal / unused</th>
+      </tr>
+    </thead>
     <tbody>
       {#each ports as port (port.id)}
         {@const cavity = snapshot.electrical.connectors
@@ -251,21 +253,21 @@
           (connection) => connection.id === cavity?.mateConnectionId
         )?.label}
         <tr>
-          <th
-            >{cavity?.cavityName ?? port.label}<small
-              >{port.id}{cavity?.pinMapping ? ` · ${cavity.pinMapping}` : ''}</small
-            ></th
-          >
+          <th>
+            {cavity?.cavityName ?? port.label}<small>
+              {port.id}{cavity?.pinMapping ? ` · ${cavity.pinMapping}` : ''}
+            </small>
+          </th>
           <td>{port.domain}</td>
           <td>{wireLabel ?? '—'}<small>{mateLabel ?? 'No Mate'}</small></td>
-          <td
-            >{cavity?.terminalPartDefinitionId ?? '—'}<small
-              >{cavity?.sealPartDefinitionId ??
+          <td>
+            {cavity?.terminalPartDefinitionId ?? '—'}<small>
+              {cavity?.sealPartDefinitionId ??
                 cavity?.plugPartDefinitionId ??
                 cavity?.unusedRequirement ??
-                'Not mapped'}</small
-            ></td
-          >
+                'Not mapped'}
+            </small>
+          </td>
         </tr>
       {/each}
     </tbody>

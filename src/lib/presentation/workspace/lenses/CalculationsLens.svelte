@@ -486,9 +486,9 @@
         {#if outcome}
           <article data-calculation-result data-status={outcome.status}>
             <div class="result-heading">
-              <strong
-                >{outcome.status === 'calculated' ? 'Calculated' : humanize(outcome.status)}</strong
-              >
+              <strong>
+                {outcome.status === 'calculated' ? 'Calculated' : humanize(outcome.status)}
+              </strong>
               <span>{humanize(outcome.completeness)}</span>
             </div>
             {#if outcome.output?.kind === 'quantity'}

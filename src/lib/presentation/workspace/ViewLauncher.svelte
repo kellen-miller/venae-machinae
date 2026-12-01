@@ -35,9 +35,9 @@
       title={view.label}
       onclick={() => onopen(view.id)}
     >
-      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"
-        ><path d={viewSymbols[view.id]} /></svg
-      >
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+        <path d={viewSymbols[view.id]} />
+      </svg>
       <span class="view-label">{view.label}</span>
     </button>
   {/each}

@@ -135,13 +135,17 @@
         <button
           type="button"
           disabled={!canAuthor || !rationale.trim()}
-          onclick={() => recordDisposition('acknowledge-finding')}>Acknowledge Finding</button
+          onclick={() => recordDisposition('acknowledge-finding')}
         >
+          Acknowledge Finding
+        </button>
         <button
           type="button"
           disabled={!canAuthor || finding.severity === 'blocker' || !rationale.trim()}
-          onclick={() => recordDisposition('suppress-finding')}>Suppress Finding</button
+          onclick={() => recordDisposition('suppress-finding')}
         >
+          Suppress Finding
+        </button>
       </div>
       {#if finding.severity === 'blocker'}
         <small>Blockers cannot be suppressed; only reevaluation can resolve them.</small>
@@ -166,8 +170,10 @@
         <button
           type="button"
           disabled={!canAuthor || !applicabilityRationale.trim() || !applicabilityEvidence.trim()}
-          onclick={recordApplicability}>Record applicability decision</button
+          onclick={recordApplicability}
         >
+          Record applicability decision
+        </button>
       </div>
     </details>
   {/if}

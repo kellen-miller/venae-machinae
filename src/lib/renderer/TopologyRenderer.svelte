@@ -153,8 +153,9 @@
     <header>
       <p>Semantic lens</p>
       <h2>Components and paths</h2>
-      <span>{projection.nodes.length} components · {projection.connections.length} connections</span
-      >
+      <span>
+        {projection.nodes.length} components · {projection.connections.length} connections
+      </span>
     </header>
 
     <div class="semantic-scroll">
@@ -220,26 +221,34 @@
               <button
                 type="button"
                 disabled={componentPage === 0}
-                onclick={() => (componentPage = 0)}>First</button
+                onclick={() => (componentPage = 0)}
               >
+                First
+              </button>
               <button
                 type="button"
                 disabled={componentPage === 0}
-                onclick={() => (componentPage -= 1)}>Previous</button
+                onclick={() => (componentPage -= 1)}
               >
+                Previous
+              </button>
             </div>
             <span>Page {componentPage + 1} of {componentPageCount}</span>
             <div>
               <button
                 type="button"
                 disabled={componentPage === componentPageCount - 1}
-                onclick={() => (componentPage += 1)}>Next</button
+                onclick={() => (componentPage += 1)}
               >
+                Next
+              </button>
               <button
                 type="button"
                 disabled={componentPage === componentPageCount - 1}
-                onclick={() => (componentPage = componentPageCount - 1)}>Last</button
+                onclick={() => (componentPage = componentPageCount - 1)}
               >
+                Last
+              </button>
             </div>
           </nav>
         {/if}
@@ -308,26 +317,34 @@
               <button
                 type="button"
                 disabled={connectionPage === 0}
-                onclick={() => (connectionPage = 0)}>First</button
+                onclick={() => (connectionPage = 0)}
               >
+                First
+              </button>
               <button
                 type="button"
                 disabled={connectionPage === 0}
-                onclick={() => (connectionPage -= 1)}>Previous</button
+                onclick={() => (connectionPage -= 1)}
               >
+                Previous
+              </button>
             </div>
             <span>Page {connectionPage + 1} of {connectionPageCount}</span>
             <div>
               <button
                 type="button"
                 disabled={connectionPage === connectionPageCount - 1}
-                onclick={() => (connectionPage += 1)}>Next</button
+                onclick={() => (connectionPage += 1)}
               >
+                Next
+              </button>
               <button
                 type="button"
                 disabled={connectionPage === connectionPageCount - 1}
-                onclick={() => (connectionPage = connectionPageCount - 1)}>Last</button
+                onclick={() => (connectionPage = connectionPageCount - 1)}
               >
+                Last
+              </button>
             </div>
           </nav>
         {/if}

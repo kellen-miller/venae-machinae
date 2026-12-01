@@ -432,10 +432,10 @@
                   height="23"
                   rx="6"
                 />
-                <text y={mapped.connection.diagramRoute ? 2 : -15} text-anchor="middle"
-                  >{physical.sizeLabel ?? 'Size unknown'}
-                  <tspan>{physical.kind.toUpperCase()}</tspan></text
-                >
+                <text y={mapped.connection.diagramRoute ? 2 : -15} text-anchor="middle">
+                  {physical.sizeLabel ?? 'Size unknown'}
+                  <tspan>{physical.kind.toUpperCase()}</tspan>
+                </text>
               </g>
             {/if}
           </g>
@@ -497,12 +497,14 @@
                 height="20"
                 viewBox="0 0 24 24"
                 class="part-symbol"
-                aria-hidden="true"><path d={schematicSymbols[mapped.node.role]} /></svg
+                aria-hidden="true"
               >
+                <path d={schematicSymbols[mapped.node.role]} />
+              </svg>
             {/if}
             <rect class="node-accent" y="45" width={mapped.node.width} height="3" />
-            <text class="node-kind" x="14" y="18"
-              >{mapped.node.role === 'volume'
+            <text class="node-kind" x="14" y="18">
+              {mapped.node.role === 'volume'
                 ? 'Reservoir'
                 : mapped.node.role === 'heat-source'
                   ? 'Engine / turbo'
@@ -510,22 +512,26 @@
                     ? 'Cooler'
                     : mapped.node.role === 'manifold'
                       ? 'Junction'
-                      : (mapped.node.role ?? mapped.node.kind).replaceAll('-', ' ')}</text
-            >
+                      : (mapped.node.role ?? mapped.node.kind).replaceAll('-', ' ')}
+            </text>
             <text
               class="node-label"
               x="14"
               y="38"
               textLength={mapped.node.label.length > 23 ? mapped.node.width - 28 : undefined}
-              lengthAdjust="spacingAndGlyphs">{mapped.node.label}</text
+              lengthAdjust="spacingAndGlyphs"
             >
+              {mapped.node.label}
+            </text>
             {#each mapped.node.ports as port (port.id)}
               <text
                 class="port-label"
                 x={port.side === 'right' ? mapped.node.width - 13 : 13}
                 text-anchor={port.side === 'right' ? 'end' : 'start'}
-                y={mapped.node.height * port.offset + 3}>{port.label}</text
+                y={mapped.node.height * port.offset + 3}
               >
+                {port.label}
+              </text>
             {/each}
             {#each mapped.portCenters as mappedPort (mappedPort.port.id)}
               <circle
@@ -549,10 +555,10 @@
                 onkeydown={(event) =>
                   activateWithKeyboard(event, () => activatePort(mappedPort.port))}
               >
-                <title
-                  >{mappedPort.port.label} · {mappedPort.port.domain}
-                  {mappedPort.port.direction}</title
-                >
+                <title>
+                  {mappedPort.port.label} · {mappedPort.port.domain}
+                  {mappedPort.port.direction}
+                </title>
               </circle>
             {/each}
           </g>
@@ -607,9 +613,9 @@
   </div>
   <div class="canvas-key" aria-label="Connection visual key">
     <div class="medium-key">
-      {#each mediumLegend as [label, color] (label)}<span
-          ><i style:background={color}></i>{label}</span
-        >{/each}
+      {#each mediumLegend as [label, color] (label)}<span>
+          <i style:background={color}></i>{label}
+        </span>{/each}
     </div>
     <div class="size-key">
       <span class="size-sample six"></span><span>-6AN</span><span class="size-sample eight"

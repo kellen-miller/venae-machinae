@@ -114,15 +114,16 @@
         </select>
       </label>
       <label><span>Opacity</span><input bind:value={opacity} inputmode="decimal" /></label>
-      <label class="check"
-        ><input type="checkbox" bind:checked={visible} /><span>Visible</span></label
-      >
-      <label class="check"><input type="checkbox" bind:checked={locked} /><span>Locked</span></label
-      >
+      <label class="check">
+        <input type="checkbox" bind:checked={visible} /><span>Visible</span>
+      </label>
+      <label class="check">
+        <input type="checkbox" bind:checked={locked} /><span>Locked</span>
+      </label>
       <div class="actions wide">
-        <button type="button" onclick={apply}
-          >{current ? 'Replace background reference' : 'Apply background reference'}</button
-        >
+        <button type="button" onclick={apply}>
+          {current ? 'Replace background reference' : 'Apply background reference'}
+        </button>
         {#if current}<button type="button" class="secondary" onclick={onremove}>Remove</button>{/if}
       </div>
     </fieldset>

@@ -161,9 +161,9 @@
     <button type="button" onclick={() => onoutput('csv')}>Download BOM CSV</button>
     <button type="button" onclick={() => onoutput('zip')}>Download Export All ZIP</button>
     <button type="button" onclick={() => onoutput('validation')}>Download Validation Report</button>
-    <button type="button" onclick={() => onoutput('project-json')}
-      >Download round-trip Project JSON</button
-    >
+    <button type="button" onclick={() => onoutput('project-json')}>
+      Download round-trip Project JSON
+    </button>
   </div>
 
   <div class="record-summary">
@@ -177,9 +177,9 @@
       <li>
         <div>
           <strong>{line.label}</strong>
-          <small
-            >{line.variant || 'base definition'} · {line.consumingSubjectIds.length} consumers</small
-          >
+          <small>
+            {line.variant || 'base definition'} · {line.consumingSubjectIds.length} consumers
+          </small>
           {#each line.procurementChoices as choice (choice.id)}
             <small class="choice">{choice.purchasedQuantity} {choice.unit} · {choice.method}</small>
           {/each}
@@ -198,11 +198,11 @@
       <ul class="record-list">
         {#each snapshot.build.procurementChoices as choice (choice.id)}
           <li>
-            <strong
-              >{snapshot.partDefinitions.find(
+            <strong>
+              {snapshot.partDefinitions.find(
                 (definition) => definition.id === choice.partDefinitionId
-              )?.label ?? choice.partDefinitionId}</strong
-            >
+              )?.label ?? choice.partDefinitionId}
+            </strong>
             <span>{choice.purchasedQuantity} {choice.unit} · {choice.method}</span>
             <small>{choice.variant} · {choice.provenance}</small>
           </li>
@@ -226,26 +226,26 @@
           {/each}
         </select>
       </label>
-      <label
-        ><span>Variant</span><input
+      <label>
+        <span>Variant</span><input
           aria-label="Procurement variant"
           bind:value={procurementVariant}
           disabled={!canAuthor}
-        /></label
-      >
-      <label
-        ><span>Purchased quantity</span><input
+        />
+      </label>
+      <label>
+        <span>Purchased quantity</span><input
           bind:value={purchasedQuantity}
           disabled={!canAuthor}
-        /></label
-      >
-      <label
-        ><span>Unit</span><input
+        />
+      </label>
+      <label>
+        <span>Unit</span><input
           aria-label="Procurement unit"
           bind:value={procurementUnit}
           disabled={!canAuthor}
-        /></label
-      >
+        />
+      </label>
       <label>
         <span>Method</span>
         <select
@@ -261,38 +261,35 @@
           <option value="consumable">Consumable</option>
         </select>
       </label>
-      <label
-        ><span>Package size</span><input bind:value={packageSize} disabled={!canAuthor} /></label
-      >
-      <label
-        ><span>Spare percent</span><input bind:value={sparePercent} disabled={!canAuthor} /></label
-      >
-      <label
-        ><span>Waste quantity</span><input
-          bind:value={wasteQuantity}
-          disabled={!canAuthor}
-        /></label
-      >
-      <label
-        ><span>Consumable quantity</span><input
+      <label>
+        <span>Package size</span><input bind:value={packageSize} disabled={!canAuthor} />
+      </label>
+      <label>
+        <span>Spare percent</span><input bind:value={sparePercent} disabled={!canAuthor} />
+      </label>
+      <label>
+        <span>Waste quantity</span><input bind:value={wasteQuantity} disabled={!canAuthor} />
+      </label>
+      <label>
+        <span>Consumable quantity</span><input
           bind:value={consumableQuantity}
           disabled={!canAuthor}
-        /></label
-      >
-      <label class="wide"
-        ><span>Note</span><input
+        />
+      </label>
+      <label class="wide">
+        <span>Note</span><input
           aria-label="Procurement note"
           bind:value={procurementNote}
           disabled={!canAuthor}
-        /></label
-      >
-      <label class="wide"
-        ><span>Provenance</span><input
+        />
+      </label>
+      <label class="wide">
+        <span>Provenance</span><input
           aria-label="Procurement provenance"
           bind:value={procurementProvenance}
           disabled={!canAuthor}
-        /></label
-      >
+        />
+      </label>
       <button
         type="button"
         disabled={!canAuthor ||
@@ -300,8 +297,10 @@
           !procurementVariant.trim() ||
           !procurementNote.trim() ||
           !procurementProvenance.trim()}
-        onclick={addProcurementChoice}>Record procurement choice</button
+        onclick={addProcurementChoice}
       >
+        Record procurement choice
+      </button>
     </form>
   </section>
 
@@ -361,26 +360,23 @@
           {/each}
         </select>
       </label>
-      <label
-        ><span>Installed variant</span><input
-          bind:value={installedVariant}
-          disabled={!canAuthor}
-        /></label
-      >
-      <label
-        ><span>Quantity</span><input
+      <label>
+        <span>Installed variant</span><input bind:value={installedVariant} disabled={!canAuthor} />
+      </label>
+      <label>
+        <span>Quantity</span><input
           aria-label="Installed quantity"
           bind:value={installedQuantity}
           disabled={!canAuthor}
-        /></label
-      >
-      <label
-        ><span>Unit</span><input
+        />
+      </label>
+      <label>
+        <span>Unit</span><input
           aria-label="Installed unit"
           bind:value={installedUnit}
           disabled={!canAuthor}
-        /></label
-      >
+        />
+      </label>
       <label>
         <span>Measured evidence</span>
         <select
@@ -434,27 +430,27 @@
             {/each}
           </select>
         </label>
-        <label class="wide"
-          ><span>Substitution reason</span><input
+        <label class="wide">
+          <span>Substitution reason</span><input
             bind:value={substitutionReason}
             disabled={!canAuthor}
-          /></label
-        >
+          />
+        </label>
       {/if}
-      <label class="wide"
-        ><span>Notes</span><input
+      <label class="wide">
+        <span>Notes</span><input
           aria-label="Installation notes"
           bind:value={installationNotes}
           disabled={!canAuthor}
-        /></label
-      >
-      <label class="wide"
-        ><span>Provenance</span><input
+        />
+      </label>
+      <label class="wide">
+        <span>Provenance</span><input
           aria-label="Installation provenance"
           bind:value={installationProvenance}
           disabled={!canAuthor}
-        /></label
-      >
+        />
+      </label>
       <button
         type="button"
         disabled={!canAuthor ||
@@ -462,8 +458,10 @@
           !installationProvenance.trim() ||
           (installationStatus === 'installed' &&
             (!installedPartDefinitionId || !installedVariant.trim()))}
-        onclick={addInstallation}>Record installation</button
+        onclick={addInstallation}
       >
+        Record installation
+      </button>
     </form>
   </section>
 </section>

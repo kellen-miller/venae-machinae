@@ -95,9 +95,9 @@
     >
       {viewport.zoom.toFixed(1)}×
     </button>
-    <button type="button" aria-label="Close Lens Stack and return to Canvas" onclick={onclose}
-      >×</button
-    >
+    <button type="button" aria-label="Close Lens Stack and return to Canvas" onclick={onclose}>
+      ×
+    </button>
   </header>
 
   <div class="lens-content">

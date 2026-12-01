@@ -83,9 +83,9 @@
   <header>
     <p>Topology register</p>
     <h2>Systems</h2>
-    <span
-      >{snapshot.topology.systems.length} Systems · {snapshot.topology.components.length} Components</span
-    >
+    <span>
+      {snapshot.topology.systems.length} Systems · {snapshot.topology.components.length} Components
+    </span>
   </header>
 
   <div class="system-grid">
@@ -105,10 +105,10 @@
             </p>
           </div>
         </div>
-        <strong
-          >{snapshot.topology.connections.filter((connection) => connection.systemId === system.id)
-            .length}</strong
-        >
+        <strong>
+          {snapshot.topology.connections.filter((connection) => connection.systemId === system.id)
+            .length}
+        </strong>
       </article>
     {/each}
   </div>
