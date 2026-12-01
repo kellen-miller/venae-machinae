@@ -53,57 +53,38 @@
       <span>Routed Connection</span>
       <select bind:value={connectionId} disabled={!canAuthor}>
         <option value="">Choose Connection</option>
-        {#each routableConnections as connection (connection.id)}<option value={connection.id}
-            >{connection.label} · {connection.kind}</option
-          >{/each}
+        {#each routableConnections as connection (connection.id)}<option value={connection.id}>
+            {connection.label} · {connection.kind}
+          </option>{/each}
       </select>
     </label>
-    <label
-      ><span>New Segment label</span><input
-        bind:value={segmentLabel}
-        disabled={!canAuthor}
-      /></label
-    >
+    <label>
+      <span>New Segment label</span><input bind:value={segmentLabel} disabled={!canAuthor} />
+    </label>
     <label>
       <span>Prepend shared Segment</span>
       <select bind:value={sharedSegmentId} disabled={!canAuthor}>
         <option value="">No shared Segment</option>
-        {#each snapshot.topology.segments as segment (segment.id)}<option value={segment.id}
-            >{segment.label}</option
-          >{/each}
+        {#each snapshot.topology.segments as segment (segment.id)}<option value={segment.id}>
+            {segment.label}
+          </option>{/each}
       </select>
     </label>
-    <label
-      ><span>Start X</span><input
-        bind:value={startX}
-        inputmode="decimal"
-        disabled={!canAuthor}
-      /></label
-    >
-    <label
-      ><span>Start Y</span><input
-        bind:value={startY}
-        inputmode="decimal"
-        disabled={!canAuthor}
-      /></label
-    >
-    <label
-      ><span>End X</span><input
-        bind:value={endX}
-        inputmode="decimal"
-        disabled={!canAuthor}
-      /></label
-    >
-    <label
-      ><span>End Y</span><input
-        bind:value={endY}
-        inputmode="decimal"
-        disabled={!canAuthor}
-      /></label
-    >
-    <button type="button" disabled={!canAuthor || !connectionId} onclick={setRoute}
-      >Set independent Route</button
-    >
+    <label>
+      <span>Start X</span><input bind:value={startX} inputmode="decimal" disabled={!canAuthor} />
+    </label>
+    <label>
+      <span>Start Y</span><input bind:value={startY} inputmode="decimal" disabled={!canAuthor} />
+    </label>
+    <label>
+      <span>End X</span><input bind:value={endX} inputmode="decimal" disabled={!canAuthor} />
+    </label>
+    <label>
+      <span>End Y</span><input bind:value={endY} inputmode="decimal" disabled={!canAuthor} />
+    </label>
+    <button type="button" disabled={!canAuthor || !connectionId} onclick={setRoute}>
+      Set independent Route
+    </button>
   </div>
 
   <ol>
@@ -120,14 +101,14 @@
       <li>
         <strong>{connection?.label ?? route.id}</strong>
         <span>{route.segmentIds.length} ordered Segments</span>
-        <span
-          >{wire?.routeLength?.decimal ?? line?.routeLength?.decimal ?? 'Unknown'}
+        <span>
+          {wire?.routeLength?.decimal ?? line?.routeLength?.decimal ?? 'Unknown'}
           {wire?.routeLength?.unit ?? line?.routeLength?.unit ?? ''} Route ·
           {line
             ? `${line.hydraulicLength?.decimal ?? 'Unknown'} ${line.hydraulicLength?.unit ?? ''} Hydraulic · `
             : ''}{wire?.cutLength?.decimal ?? line?.cutLength?.decimal ?? 'Unknown'}
-          {wire?.cutLength?.unit ?? line?.cutLength?.unit ?? ''} Cut</span
-        >
+          {wire?.cutLength?.unit ?? line?.cutLength?.unit ?? ''} Cut
+        </span>
       </li>
     {:else}
       <li><strong>No Routes</strong><span>Connections remain valid while unrouted.</span></li>

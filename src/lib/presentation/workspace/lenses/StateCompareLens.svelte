@@ -365,15 +365,15 @@
             />
           </label>
           <div>
-            <button type="button" onclick={() => updateState(state.id)} disabled={!canAuthor}
-              >Save</button
-            >
-            <button type="button" onclick={() => cloneState(state.id)} disabled={!canAuthor}
-              >Clone</button
-            >
-            <button type="button" onclick={() => deleteState(state.id)} disabled={!canAuthor}
-              >Delete</button
-            >
+            <button type="button" onclick={() => updateState(state.id)} disabled={!canAuthor}>
+              Save
+            </button>
+            <button type="button" onclick={() => cloneState(state.id)} disabled={!canAuthor}>
+              Clone
+            </button>
+            <button type="button" onclick={() => deleteState(state.id)} disabled={!canAuthor}>
+              Delete
+            </button>
           </div>
         </li>
       {/each}
@@ -583,8 +583,10 @@
                   causationId: crypto.randomUUID(),
                   operatingStateId: state.id,
                   bindingId: binding.id
-                })}>Remove</button
+                })}
             >
+              Remove
+            </button>
           </li>
         {/each}
       {/each}
@@ -620,8 +622,10 @@
       <button
         type="button"
         aria-label="Increase left comparison zoom"
-        onclick={() => onincrease('left')}>Zoom in linked pair</button
+        onclick={() => onincrease('left')}
       >
+        Zoom in linked pair
+      </button>
     </article>
     <article data-compare-viewport="right" data-zoom={rightViewport.zoom}>
       <header>
@@ -651,8 +655,10 @@
       <button
         type="button"
         aria-label="Increase right comparison zoom"
-        onclick={() => onincrease('right')}>Zoom in linked pair</button
+        onclick={() => onincrease('right')}
       >
+        Zoom in linked pair
+      </button>
     </article>
   </div>
 

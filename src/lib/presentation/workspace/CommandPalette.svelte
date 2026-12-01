@@ -84,18 +84,18 @@
     <header>
       <div>
         <p>{kind === 'commands' ? 'Command palette' : 'Project-wide search'}</p>
-        <span
-          >{kind === 'commands'
+        <span>
+          {kind === 'commands'
             ? 'Navigate and act without hidden shortcuts'
-            : 'Components, Connections, and evidence'}</span
-        >
+            : 'Components, Connections, and evidence'}
+        </span>
       </div>
       <button type="button" onclick={onclose} aria-label="Close palette">Esc</button>
     </header>
     <label>
-      <span class="sr-only"
-        >{kind === 'commands' ? 'Filter commands' : 'Search project subjects'}</span
-      >
+      <span class="sr-only">
+        {kind === 'commands' ? 'Filter commands' : 'Search project subjects'}
+      </span>
       <input
         aria-label={kind === 'commands' ? 'Filter commands' : 'Search project subjects'}
         value={query}

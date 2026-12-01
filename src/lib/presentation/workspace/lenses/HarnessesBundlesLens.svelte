@@ -198,15 +198,15 @@
   <details open>
     <summary>Group current Wires into a Harness</summary>
     <div class="authoring-grid">
-      <label
-        ><span>Harness label</span><input bind:value={harnessLabel} disabled={!canAuthor} /></label
-      >
+      <label>
+        <span>Harness label</span><input bind:value={harnessLabel} disabled={!canAuthor} />
+      </label>
       <p class="boundary-copy">
         Includes every current Wire and Connector in this electrical construction snapshot.
       </p>
-      <button type="button" disabled={!canAuthor || wires.length === 0} onclick={configureHarness}
-        >Create Harness</button
-      >
+      <button type="button" disabled={!canAuthor || wires.length === 0} onclick={configureHarness}>
+        Create Harness
+      </button>
     </div>
   </details>
 
@@ -217,32 +217,34 @@
         <span>Harness</span>
         <select bind:value={harnessId} disabled={!canAuthor}>
           <option value="">Choose Harness</option>
-          {#each snapshot.electrical.harnesses as harness (harness.id)}<option value={harness.id}
-              >{harness.label}</option
-            >{/each}
+          {#each snapshot.electrical.harnesses as harness (harness.id)}<option value={harness.id}>
+              {harness.label}
+            </option>{/each}
         </select>
       </label>
-      <label
-        ><span>Bundle label</span><input bind:value={bundleLabel} disabled={!canAuthor} /></label
-      >
-      <label
-        ><span>Covering description</span><input
+      <label>
+        <span>Bundle label</span><input bind:value={bundleLabel} disabled={!canAuthor} />
+      </label>
+      <label>
+        <span>Covering description</span><input
           bind:value={coveringDescription}
           disabled={!canAuthor}
-        /></label
-      >
+        />
+      </label>
       <label>
         <span>Covering Part Definition</span>
         <select bind:value={coveringPartDefinitionId} disabled={!canAuthor}>
           <option value="">Not assigned</option>
           {#each snapshot.partDefinitions as definition (definition.id)}<option
-              value={definition.id}>{definition.label}</option
-            >{/each}
+              value={definition.id}
+            >
+              {definition.label}
+            </option>{/each}
         </select>
       </label>
-      <label
-        ><span>Twisted-pair shield</span><input bind:value={shield} disabled={!canAuthor} /></label
-      >
+      <label>
+        <span>Twisted-pair shield</span><input bind:value={shield} disabled={!canAuthor} />
+      </label>
       <label>
         <span>Drain Wire</span>
         <select bind:value={drainWireConnectionId} disabled={!canAuthor}>
@@ -250,46 +252,46 @@
           {#each wires as wire (wire.id)}<option value={wire.id}>{wire.label}</option>{/each}
         </select>
       </label>
-      <label
-        ><span>Twist Cut Length allowance (m)</span><input
+      <label>
+        <span>Twist Cut Length allowance (m)</span><input
           bind:value={twistAllowance}
           inputmode="decimal"
           disabled={!canAuthor}
-        /></label
-      >
-      <label
-        ><span>Concentric pitch (mm)</span><input
+        />
+      </label>
+      <label>
+        <span>Concentric pitch (mm)</span><input
           bind:value={pitch}
           inputmode="decimal"
           disabled={!canAuthor}
-        /></label
-      >
-      <label
-        ><span>Concentric Cut Length allowance (m)</span><input
+        />
+      </label>
+      <label>
+        <span>Concentric Cut Length allowance (m)</span><input
           bind:value={concentricAllowance}
           inputmode="decimal"
           disabled={!canAuthor}
-        /></label
-      >
+        />
+      </label>
       <label>
         <span>Lay direction</span>
-        <select bind:value={layDirection} disabled={!canAuthor}
-          ><option value="left">Left</option><option value="right">Right</option></select
-        >
+        <select bind:value={layDirection} disabled={!canAuthor}>
+          <option value="left">Left</option><option value="right">Right</option>
+        </select>
       </label>
-      <label class="wide"
-        ><span>Construction notes</span><input
+      <label class="wide">
+        <span>Construction notes</span><input
           bind:value={constructionNotes}
           disabled={!canAuthor}
-        /></label
-      >
+        />
+      </label>
       <p class="boundary-copy">
         Allowances remain sourced or user-entered; this view performs no twist or lay-consumption
         calculation.
       </p>
-      <button type="button" disabled={!canAuthor || !harnessId} onclick={configureBundle}
-        >Record Bundle construction</button
-      >
+      <button type="button" disabled={!canAuthor || !harnessId} onclick={configureBundle}>
+        Record Bundle construction
+      </button>
     </div>
   </details>
 
@@ -301,23 +303,19 @@
         <select bind:value={cablePartDefinitionId} disabled={!canAuthor}>
           <option value="">Choose Part Definition</option>
           {#each snapshot.partDefinitions as definition (definition.id)}<option
-              value={definition.id}>{definition.label}</option
-            >{/each}
+              value={definition.id}
+            >
+              {definition.label}
+            </option>{/each}
         </select>
       </label>
-      <label
-        ><span>Conductor area or gauge</span><input
-          bind:value={cableGauge}
-          disabled={!canAuthor}
-        /></label
-      >
+      <label>
+        <span>Conductor area or gauge</span><input bind:value={cableGauge} disabled={!canAuthor} />
+      </label>
       <label><span>Material</span><input bind:value={cableMaterial} disabled={!canAuthor} /></label>
-      <label
-        ><span>Evidence provenance</span><input
-          bind:value={cableProvenance}
-          disabled={!canAuthor}
-        /></label
-      >
+      <label>
+        <span>Evidence provenance</span><input bind:value={cableProvenance} disabled={!canAuthor} />
+      </label>
       <p class="boundary-copy">
         Unentered strand, insulation, color, stripe, temperature, resistance, and current data
         remain Unknown.
@@ -325,26 +323,28 @@
       <button
         type="button"
         disabled={!canAuthor || !cablePartDefinitionId}
-        onclick={recordCableEvidence}>Record cable specification</button
+        onclick={recordCableEvidence}
       >
+        Record cable specification
+      </button>
     </div>
   </details>
 
   <div class="construction-register">
     {#each snapshot.electrical.harnesses as harness (harness.id)}
       <article>
-        <strong>{harness.label}</strong><span
-          >{harness.wireConnectionIds.length} Wires · {harness.componentIds.length} Connectors</span
-        >
+        <strong>{harness.label}</strong><span>
+          {harness.wireConnectionIds.length} Wires · {harness.componentIds.length} Connectors
+        </span>
       </article>
     {/each}
     {#each snapshot.electrical.bundles as bundle (bundle.id)}
       <article>
         <strong>{bundle.label}</strong>
-        <span
-          >{bundle.segmentIds.length} Segments · {bundle.coverings.length} coverings · {bundle
-            .twistedPairs.length} twisted pairs · {bundle.concentric?.layers.length ?? 0} concentric Layers</span
-        >
+        <span>
+          {bundle.segmentIds.length} Segments · {bundle.coverings.length} coverings · {bundle
+            .twistedPairs.length} twisted pairs · {bundle.concentric?.layers.length ?? 0} concentric Layers
+        </span>
       </article>
     {:else}
       <p class="empty">No Bundle record yet. Grouping never changes electrical continuity.</p>

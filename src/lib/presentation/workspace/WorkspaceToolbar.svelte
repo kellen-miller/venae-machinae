@@ -188,14 +188,21 @@
       disabled={!canAuthor || layoutBusy || !tidyAvailable}
       aria-busy={layoutBusy}
       title="Arrange the visible parts and lines. Undo restores the previous arrangement."
-      onclick={ontidy}>{layoutBusy ? 'Tidying…' : 'Tidy diagram'}</button
+      onclick={ontidy}
     >
-    <button type="button" disabled={!canUndo} onclick={onundo} aria-label="Undo last Project action"
-      >↶</button
+      {layoutBusy ? 'Tidying…' : 'Tidy diagram'}
+    </button>
+    <button
+      type="button"
+      disabled={!canUndo}
+      onclick={onundo}
+      aria-label="Undo last Project action"
     >
-    <button type="button" disabled={!canRedo} onclick={onredo} aria-label="Redo Project action"
-      >↷</button
-    >
+      ↶
+    </button>
+    <button type="button" disabled={!canRedo} onclick={onredo} aria-label="Redo Project action">
+      ↷
+    </button>
     <button type="button" onclick={onsearch} aria-label="Search project subjects /">
       Search <kbd>/</kbd>
     </button>

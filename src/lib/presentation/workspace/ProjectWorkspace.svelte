@@ -830,9 +830,9 @@
       onretry={retrySave}
       onemergencyexport={exportUnsavedWorkingState}
     />
-    <button class="revision-action" type="button" disabled={!canAuthor} onclick={applyProjectEdit}
-      >Apply project edit</button
-    >
+    <button class="revision-action" type="button" disabled={!canAuthor} onclick={applyProjectEdit}>
+      Apply project edit
+    </button>
   </header>
 
   <div class="workspace-controls">

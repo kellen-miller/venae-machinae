@@ -70,9 +70,9 @@
         <tbody>
           {#each report.bom as line (line.id)}
             <tr>
-              <td
-                ><strong>{line.label}</strong><small>{line.variant || 'base definition'}</small></td
-              >
+              <td>
+                <strong>{line.label}</strong><small>{line.variant || 'base definition'}</small>
+              </td>
               <td>{line.exactDemand} {line.unit}</td>
               <td>{line.consumingSubjectIds.join(', ')}</td>
               <td>
@@ -105,10 +105,10 @@
     <footer>
       <span>Provenance summary</span>
       <p>{report.metadata.provenanceSummary.join('; ') || 'No provenance recorded.'}</p>
-      <small
-        >Page footer · Project {report.metadata.projectId} · Revision {report.metadata
-          .projectRevision}</small
-      >
+      <small>
+        Page footer · Project {report.metadata.projectId} · Revision {report.metadata
+          .projectRevision}
+      </small>
     </footer>
   </article>
 </div>

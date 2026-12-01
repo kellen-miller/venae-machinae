@@ -36,9 +36,9 @@
       <strong>Not durable</strong>
     {/if}
   </span>
-  <span data-status={view.evaluation.status}
-    >Evaluation <strong>{view.evaluation.status}</strong></span
-  >
+  <span data-status={view.evaluation.status}>
+    Evaluation <strong>{view.evaluation.status}</strong>
+  </span>
   <span>Revision <strong>{view.snapshot.revision}</strong></span>
 </div>
 

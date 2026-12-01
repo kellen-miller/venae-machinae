@@ -118,13 +118,13 @@
 <aside class="inspector" class:dense-view-open={denseViewOpen} aria-label="Inspector">
   <header>
     <p>Inspector</p>
-    <span
-      >{selection?.kind === 'connection'
+    <span>
+      {selection?.kind === 'connection'
         ? 'Line'
         : selection?.kind === 'component'
           ? 'Part'
-          : 'Get started'}</span
-    >
+          : 'Get started'}
+    </span>
   </header>
 
   {#if mode === 'add'}
@@ -208,8 +208,9 @@
           type="button"
           disabled={!canAuthor}
           onclick={() => ondelete({ kind: 'component', id: selectedComponent.id })}
-          >Delete component</button
         >
+          Delete component
+        </button>
       </details>
     </section>
   {:else if selectedConnection}
@@ -218,47 +219,51 @@
       <h2>{selectedConnection.label}</h2>
       {#if selectedConnection.domain === 'fluid'}
         <div class="line-summary">
-          <strong>{lineSize.label}</strong><span
-            >{connectionMedium?.label ?? 'Fluid'} · {selectedConnection.kind === 'fluid-hose'
+          <strong>{lineSize.label}</strong><span>
+            {connectionMedium?.label ?? 'Fluid'} · {selectedConnection.kind === 'fluid-hose'
               ? 'Flexible hose'
               : selectedConnection.kind === 'fluid-tube'
                 ? 'Hard line'
-                : 'Pipe'}</span
-          >
+                : 'Pipe'}
+          </span>
         </div>
         <div class="endpoint-summary" aria-label="Connection endpoints">
           {#each connectionEndpoints as endpoint, index (index)}
             <div>
-              <small>{index === 0 ? 'Connects' : 'To'}</small><strong>{endpoint.component}</strong
-              ><span>{endpoint.port}</span>
+              <small>{index === 0 ? 'Connects' : 'To'}</small><strong>
+                {endpoint.component}
+              </strong><span>{endpoint.port}</span>
             </div>
           {/each}
         </div>
         <fieldset class="line-size-editor" disabled={!canAuthor}>
           <legend>Line size</legend>
-          <label
-            ><span>AN size</span><select
+          <label>
+            <span>AN size</span><select
               aria-label="Nominal AN size"
               bind:value={nominalSize}
               onchange={saveLineSize}
-              ><option value="">Not set</option>{#each sizeChoices as size (size)}<option
-                  value={String(size)}>-{size}AN</option
-                >{/each}</select
-            ></label
-          >
+            >
+              <option value="">Not set</option>{#each sizeChoices as size (size)}<option
+                  value={String(size)}
+                >
+                  -{size}AN
+                </option>{/each}
+            </select>
+          </label>
           <p>Choose a size to see the line change. You can undo any change.</p>
         </fieldset>
       {/if}
       <details class="advanced-details">
         <summary>More details</summary>
         {#if selectedConnection.domain === 'fluid'}
-          <label
-            ><span>Where did this size come from?</span><input
+          <label>
+            <span>Where did this size come from?</span><input
               aria-label="Line size provenance"
               bind:value={sizeProvenance}
               onchange={saveLineSize}
-            /></label
-          >
+            />
+          </label>
           <p class="part-guide">
             AN is a nominal fitting size. Actual inside diameter and flow are separate measurements.
           </p>
@@ -283,8 +288,9 @@
           type="button"
           disabled={!canAuthor}
           onclick={() => ondelete({ kind: 'connection', id: selectedConnection.id })}
-          >Delete connection</button
         >
+          Delete connection
+        </button>
       </details>
     </section>
   {:else}

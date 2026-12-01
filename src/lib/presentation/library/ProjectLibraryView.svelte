@@ -129,10 +129,10 @@
         <h2 id="health-heading">{overview.storage.persistence} storage</h2>
         <p>{overview.storage.message}</p>
         {#if overview.storage.usage !== null && overview.storage.quota !== null}
-          <small
-            >Browser-reported usage {overview.storage.usage.toLocaleString()} of
-            {overview.storage.quota.toLocaleString()} bytes.</small
-          >
+          <small>
+            Browser-reported usage {overview.storage.usage.toLocaleString()} of
+            {overview.storage.quota.toLocaleString()} bytes.
+          </small>
         {/if}
       </div>
       <div>
@@ -148,9 +148,9 @@
       </div>
       <div class="library-health-actions">
         <button type="button" disabled={!ready} onclick={onbackup}>Download Library Backup</button>
-        <button type="button" disabled={!ready} onclick={ondiagnostics}
-          >Download redacted diagnostics</button
-        >
+        <button type="button" disabled={!ready} onclick={ondiagnostics}>
+          Download redacted diagnostics
+        </button>
       </div>
     </section>
   {/if}
@@ -206,15 +206,15 @@
         aria-describedby="example-explanation"
         onclick={onexample}
       >
-        <strong
-          >{state === 'copying-example'
+        <strong>
+          {state === 'copying-example'
             ? 'Copying illustrative example…'
-            : 'Copy illustrative example'}</strong
-        >
-        <span id="example-explanation"
-          >Illustrative assumptions and unknowns remain explicit. This is not a safety endorsement
-          or recommended vehicle design.</span
-        >
+            : 'Copy illustrative example'}
+        </strong>
+        <span id="example-explanation">
+          Illustrative assumptions and unknowns remain explicit. This is not a safety endorsement or
+          recommended vehicle design.
+        </span>
       </button>
     </div>
   </section>
@@ -276,8 +276,9 @@
           {stagedImport.format === 'venae-backup' ? 'Replace Library' : 'Replace existing'}
         </button>
         {#if stagedImport.format !== 'venae-backup'}
-          <button type="button" onclick={() => oncommitimport('import-copy')}>Import as copy</button
-          >
+          <button type="button" onclick={() => oncommitimport('import-copy')}>
+            Import as copy
+          </button>
         {/if}
       </div>
     </section>
@@ -366,9 +367,9 @@
           <li>
             <strong>{snapshot.name}</strong>
             <span>Revision {snapshot.projectRevision} · user-retained</span>
-            <button type="button" onclick={() => onrestoresnapshot(snapshot.id)}
-              >Restore {snapshot.name}</button
-            >
+            <button type="button" onclick={() => onrestoresnapshot(snapshot.id)}>
+              Restore {snapshot.name}
+            </button>
             <small>{snapshot.note}</small>
           </li>
         {/each}
@@ -387,9 +388,9 @@
           <li>
             <strong>{entry.label}</strong>
             <span>Retained until {entry.expiresAt.slice(0, 10)}</span>
-            <button type="button" onclick={() => onrestoretrash(entry.id)}
-              >Restore {entry.label}</button
-            >
+            <button type="button" onclick={() => onrestoretrash(entry.id)}>
+              Restore {entry.label}
+            </button>
           </li>
         {/each}
       </ol>

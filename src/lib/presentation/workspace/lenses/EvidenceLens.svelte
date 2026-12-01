@@ -10,11 +10,12 @@
     <thead><tr><th>Evidence</th><th>State</th><th>Value</th><th>Provenance</th></tr></thead>
     <tbody>
       {#each snapshot.evidence as evidence (evidence.id)}
-        <tr data-evidence-state={evidence.state}
-          ><th>{evidence.label}</th><td>{evidence.state}</td><td
-            >{evidence.value ?? '—'} {evidence.unit ?? ''}</td
-          ><td>{evidence.provenance ?? 'Not recorded'}</td></tr
-        >
+        <tr data-evidence-state={evidence.state}>
+          <th>{evidence.label}</th><td>{evidence.state}</td><td>
+            {evidence.value ?? '—'}
+            {evidence.unit ?? ''}
+          </td><td>{evidence.provenance ?? 'Not recorded'}</td>
+        </tr>
       {/each}
     </tbody>
   </table>

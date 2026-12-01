@@ -236,37 +236,34 @@
   <details open>
     <summary>Add explicit electrical topology</summary>
     <div class="authoring-grid">
-      <label
-        ><span>Connection label</span><input
-          bind:value={connectionLabel}
-          disabled={!canAuthor}
-        /></label
-      >
+      <label>
+        <span>Connection label</span><input bind:value={connectionLabel} disabled={!canAuthor} />
+      </label>
       <label>
         <span>Electrical System</span>
         <select bind:value={connectionSystemId} disabled={!canAuthor}>
           <option value="">Choose System</option>
-          {#each electricalSystems as system (system.id)}<option value={system.id}
-              >{system.label}</option
-            >{/each}
+          {#each electricalSystems as system (system.id)}<option value={system.id}>
+              {system.label}
+            </option>{/each}
         </select>
       </label>
       <label>
         <span>Source Port</span>
         <select aria-label="Source Port" bind:value={connectionSourcePortId} disabled={!canAuthor}>
           <option value="">Choose source Port</option>
-          {#each electricalPorts as port (port.id)}<option value={port.id}
-              >{port.componentLabel} · {port.label}</option
-            >{/each}
+          {#each electricalPorts as port (port.id)}<option value={port.id}>
+              {port.componentLabel} · {port.label}
+            </option>{/each}
         </select>
       </label>
       <label>
         <span>Target Port</span>
         <select aria-label="Target Port" bind:value={connectionTargetPortId} disabled={!canAuthor}>
           <option value="">Choose target Port</option>
-          {#each electricalPorts as port (port.id)}<option value={port.id}
-              >{port.componentLabel} · {port.label}</option
-            >{/each}
+          {#each electricalPorts as port (port.id)}<option value={port.id}>
+              {port.componentLabel} · {port.label}
+            </option>{/each}
         </select>
       </label>
       <label>
@@ -279,8 +276,10 @@
       <button
         type="button"
         disabled={!canAuthor || electricalSystems.length === 0}
-        onclick={addConnection}>Add electrical Connection</button
+        onclick={addConnection}
       >
+        Add electrical Connection
+      </button>
     </div>
   </details>
 
@@ -299,73 +298,71 @@
         <select bind:value={wirePartDefinitionId} disabled={!canAuthor}>
           <option value="">Not assigned</option>
           {#each snapshot.partDefinitions as definition (definition.id)}<option
-              value={definition.id}>{definition.label}</option
-            >{/each}
+              value={definition.id}
+            >
+              {definition.label}
+            </option>{/each}
         </select>
       </label>
       <label>
         <span>Conductor role</span>
         <select bind:value={wireRole} disabled={!canAuthor}>
           {#each ['power', 'return', 'analog', 'discrete', 'pwm', 'data'] as role (role)}<option
-              value={role}>{role}</option
-            >{/each}
+              value={role}
+            >
+              {role}
+            </option>{/each}
         </select>
       </label>
-      <label
-        ><span>Protocol metadata</span><input
-          bind:value={wireProtocol}
-          disabled={!canAuthor}
-        /></label
-      >
-      <label
-        ><span>Route Length (m)</span><input
+      <label>
+        <span>Protocol metadata</span><input bind:value={wireProtocol} disabled={!canAuthor} />
+      </label>
+      <label>
+        <span>Route Length (m)</span><input
           bind:value={wireRouteLength}
           inputmode="decimal"
           disabled={!canAuthor}
-        /></label
-      >
-      <label
-        ><span>Cut Length (m)</span><input
+        />
+      </label>
+      <label>
+        <span>Cut Length (m)</span><input
           bind:value={wireCutLength}
           inputmode="decimal"
           disabled={!canAuthor}
-        /></label
-      >
-      <label
-        ><span>Service allowance (m)</span><input
+        />
+      </label>
+      <label>
+        <span>Service allowance (m)</span><input
           bind:value={wireServiceAllowance}
           inputmode="decimal"
           disabled={!canAuthor}
-        /></label
-      >
-      <label
-        ><span>Environment</span><input bind:value={wireEnvironment} disabled={!canAuthor} /></label
-      >
-      <label class="wide"
-        ><span>Length provenance</span><input
-          bind:value={wireProvenance}
-          disabled={!canAuthor}
-        /></label
-      >
-      <button type="button" disabled={!canAuthor || !configuredWireId} onclick={configureWire}
-        >Save Wire record</button
-      >
+        />
+      </label>
+      <label>
+        <span>Environment</span><input bind:value={wireEnvironment} disabled={!canAuthor} />
+      </label>
+      <label class="wide">
+        <span>Length provenance</span><input bind:value={wireProvenance} disabled={!canAuthor} />
+      </label>
+      <button type="button" disabled={!canAuthor || !configuredWireId} onclick={configureWire}>
+        Save Wire record
+      </button>
     </div>
   </details>
 
   <details>
     <summary>Create functional Circuit</summary>
     <div class="authoring-grid">
-      <label
-        ><span>Circuit label</span><input bind:value={circuitLabel} disabled={!canAuthor} /></label
-      >
+      <label>
+        <span>Circuit label</span><input bind:value={circuitLabel} disabled={!canAuthor} />
+      </label>
       <label>
         <span>Electrical System</span>
         <select bind:value={circuitSystemId} disabled={!canAuthor}>
           <option value="">Choose System</option>
-          {#each electricalSystems as system (system.id)}<option value={system.id}
-              >{system.label}</option
-            >{/each}
+          {#each electricalSystems as system (system.id)}<option value={system.id}>
+              {system.label}
+            </option>{/each}
         </select>
       </label>
       <label>
@@ -373,20 +370,19 @@
         <select bind:value={protectionComponentId} disabled={!canAuthor}>
           <option value="">No fuse assigned</option>
           {#each snapshot.electrical.components.filter((record) => record.role === 'fuse') as record (record.componentId)}
-            <option value={record.componentId}
-              >{snapshot.topology.components.find(
-                (component) => component.id === record.componentId
-              )?.label}</option
-            >
+            <option value={record.componentId}>
+              {snapshot.topology.components.find((component) => component.id === record.componentId)
+                ?.label}
+            </option>
           {/each}
         </select>
       </label>
       <p class="boundary-copy">
         Assigns every current Wire in the chosen System and every current electrical Component.
       </p>
-      <button type="button" disabled={!canAuthor || wires.length === 0} onclick={addCircuit}
-        >Add electrical Circuit</button
-      >
+      <button type="button" disabled={!canAuthor || wires.length === 0} onclick={addCircuit}>
+        Add electrical Circuit
+      </button>
     </div>
   </details>
 
@@ -404,19 +400,21 @@
         <span>Branch target Port</span>
         <select bind:value={branchTargetPortId} disabled={!canAuthor}>
           <option value="">Choose target Port</option>
-          {#each electricalPorts as port (port.id)}<option value={port.id}
-              >{port.componentLabel} · {port.label}</option
-            >{/each}
+          {#each electricalPorts as port (port.id)}<option value={port.id}>
+              {port.componentLabel} · {port.label}
+            </option>{/each}
         </select>
       </label>
-      <label
-        ><span>Junction label</span><input bind:value={branchLabel} disabled={!canAuthor} /></label
-      >
+      <label>
+        <span>Junction label</span><input bind:value={branchLabel} disabled={!canAuthor} />
+      </label>
       <button
         type="button"
         disabled={!canAuthor || !branchConnectionId || !branchTargetPortId}
-        onclick={previewBranch}>Preview branch replacement</button
+        onclick={previewBranch}
       >
+        Preview branch replacement
+      </button>
     </div>
   </details>
 
@@ -445,9 +443,9 @@
       </dl>
       <div class="preview-actions">
         <button type="button" onclick={oncancelbranch}>Cancel</button>
-        <button type="button" disabled={!canAuthor} onclick={onconfirmbranch}
-          >Commit branch replacement</button
-        >
+        <button type="button" disabled={!canAuthor} onclick={onconfirmbranch}>
+          Commit branch replacement
+        </button>
       </div>
     </section>
   {/if}
@@ -458,9 +456,9 @@
       <ul>
         {#each electricalConnections as connection (connection.id)}
           <li>
-            <strong>{connection.label}</strong><span
-              >{connection.kind} · {connection.routeId ?? 'Unrouted'}</span
-            >
+            <strong>{connection.label}</strong><span>
+              {connection.kind} · {connection.routeId ?? 'Unrouted'}
+            </span>
           </li>
         {:else}
           <li><strong>No Connections</strong><span>Add explicit two-Port topology first.</span></li>
@@ -472,15 +470,15 @@
       <ul>
         {#each snapshot.electrical.circuits as circuit (circuit.id)}
           <li>
-            <strong>{circuit.label}</strong><span
-              >{deriveCircuitNetIds(circuit, nets).length} Nets · {circuit.connectionIds.length} Wires</span
-            >
+            <strong>{circuit.label}</strong><span>
+              {deriveCircuitNetIds(circuit, nets).length} Nets · {circuit.connectionIds.length} Wires
+            </span>
           </li>
         {:else}
           <li>
-            <strong>{nets.length} structural Nets</strong><span
-              >No functional Circuit assigned.</span
-            >
+            <strong>{nets.length} structural Nets</strong><span>
+              No functional Circuit assigned.
+            </span>
           </li>
         {/each}
       </ul>
