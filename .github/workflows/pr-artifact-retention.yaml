@@ -22,7 +22,7 @@ jobs:
   delete-pr-artifacts:
     name: Pull request artifacts
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.event == 'pull_request'
-    uses: kellen-miller/ci/.github/workflows/pr-artifact-cleanup.yaml@c188397b9147dbf21030cf2f3e4fc41bff37358b
+    uses: kellen-miller/ci/.github/workflows/pr-artifact-cleanup.yaml@a40f87763d08aef4975dfe4297fe0bd17053a069 # v2.1.5
     with:
       dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry-run }}
       include-failed: true
