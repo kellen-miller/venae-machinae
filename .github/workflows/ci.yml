@@ -25,7 +25,7 @@ jobs:
         uses: kellen-miller/ci/.github/actions/changed-paths@a40f87763d08aef4975dfe4297fe0bd17053a069 # v2.1.5
         with:
           filters: |
-            {"browsers": ["src/**", "static/**", "tests/**", "scripts/**", "*.js", "*.mjs", "*.cjs", "*.ts", "tsconfig*.json", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", ".npmrc", ".nvmrc", ".github/workflows/**", ".github/actions/**"]}
+            {"browsers": ["src/**", "static/**", "tests/**", "scripts/**", "*.js", "*.mjs", "*.cjs", "*.ts", "tsconfig*.json", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", ".npmrc", "mise.toml", ".github/workflows/**", ".github/actions/**"]}
 
   verify-editor:
     name: Build and package verification
