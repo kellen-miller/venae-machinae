@@ -22,7 +22,7 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
       - id: paths
-        uses: kellen-miller/ci/.github/actions/changed-paths@ce487a82cf104195d4bd565eb89e63b592010c4c # v2.3.0
+        uses: kellen-miller/ci/.github/actions/changed-paths@ed8812e8888564ff5e2af83583cf3f4a17ce918f # v3.0.1
         with:
           filters: |
             {"browsers": ["src/**", "static/**", "tests/**", "scripts/**", "*.js", "*.mjs", "*.cjs", "*.ts", "tsconfig*.json", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", ".npmrc", "mise.toml", ".github/workflows/**", ".github/actions/**"]}
@@ -39,7 +39,7 @@ jobs:
           fetch-depth: 0
 
       - name: Set up Node project
-        uses: kellen-miller/ci/.github/actions/setup-node@ce487a82cf104195d4bd565eb89e63b592010c4c # v2.3.0
+        uses: kellen-miller/ci/.github/actions/setup-node@ed8812e8888564ff5e2af83583cf3f4a17ce918f # v3.0.1
 
       - name: Verify repository
         run: |
@@ -78,7 +78,7 @@ jobs:
 
       - if: ${{ env.BROWSERS_REQUIRED == 'true' }}
         name: Set up Node project
-        uses: kellen-miller/ci/.github/actions/setup-node@ce487a82cf104195d4bd565eb89e63b592010c4c # v2.3.0
+        uses: kellen-miller/ci/.github/actions/setup-node@ed8812e8888564ff5e2af83583cf3f4a17ce918f # v3.0.1
 
       - if: ${{ env.BROWSERS_REQUIRED == 'true' }}
         name: Use Ubuntu archive for browser dependencies
