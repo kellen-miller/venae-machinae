@@ -2,6 +2,9 @@
 
 Design automotive wiring and fluid systems without CAD overhead.
 
+Setup: install [mise](https://mise.jdx.dev), then run `mise install` (pins Node and pnpm,
+matching `devEngines.runtime` and `packageManager`) and `pnpm install`.
+
 CI runs repository checks once, then Chromium, Firefox, and WebKit in parallel
 with one worker per job. Each browser job builds once and runs E2E, accessibility,
 visual, and the six browser gate suites together. The Chromium job also runs the
