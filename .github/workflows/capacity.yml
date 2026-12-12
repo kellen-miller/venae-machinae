@@ -22,7 +22,7 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
       - id: paths
-        uses: kellen-miller/ci/.github/actions/changed-paths@a40f87763d08aef4975dfe4297fe0bd17053a069 # v2.1.5
+        uses: kellen-miller/ci/.github/actions/changed-paths@ce487a82cf104195d4bd565eb89e63b592010c4c # v2.3.0
         with:
           filters: |
             {"capacity": ["src/**", "static/**", "tests/**", "scripts/**", "*.js", "*.mjs", "*.cjs", "*.ts", "tsconfig*.json", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", ".npmrc", "mise.toml", ".github/workflows/**", ".github/actions/**"]}
@@ -43,7 +43,7 @@ jobs:
           fetch-depth: 0
 
       - name: Set up Node project
-        uses: kellen-miller/ci/.github/actions/setup-node@a40f87763d08aef4975dfe4297fe0bd17053a069 # v2.1.5
+        uses: kellen-miller/ci/.github/actions/setup-node@ce487a82cf104195d4bd565eb89e63b592010c4c # v2.3.0
 
       - name: Use Ubuntu archive for browser dependencies
         run: |
